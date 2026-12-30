@@ -1,0 +1,222 @@
+/* Register.css - Forest Green Theme (Design 2: Role Selection Cards) */
+
+/* ========== CSS Variables ========== */
+:root {
+    --forest-primary: #22c55e;
+    --forest-primary-dark: #16a34a;
+    --forest-bg-light: #f0fdf4;
+    --forest-bg-medium: #dcfce7;
+    --forest-text-dark: #14532d;
+    --forest-text-medium: #166534;
+    --forest-card: #ffffff;
+}
+
+/* ========== Container ========== */
+.register-container {
+    min-height: 100vh;
+    background: linear-gradient(180deg, var(--forest-bg-light) 0%, var(--forest-bg-medium) 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+/* ========== Register Card ========== */
+.register-card {
+    background: var(--forest-card);
+    border: 2px solid var(--forest-primary);
+    border-radius: 20px;
+    padding: 24px 28px;
+    width: 100%;
+    max-width: 340px;
+    box-shadow: 0 12px 40px rgba(34, 197, 94, 0.15);
+}
+
+/* ========== Header ========== */
+.register-header {
+    text-align: center;
+    margin-bottom: 18px;
+}
+
+.register-title {
+    font-size: 20px;
+    font-weight: 800;
+    color: var(--forest-text-dark);
+    margin: 0 0 4px 0;
+}
+
+.register-subtitle {
+    color: var(--forest-text-medium);
+    font-size: 13px;
+    margin: 0;
+}
+
+/* ========== Form Group ========== */
+.register-form-group {
+    margin-bottom: 12px;
+}
+
+.register-label {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--forest-text-dark);
+    margin-bottom: 5px;
+}
+
+.register-input {
+    width: 100%;
+    padding: 10px 14px;
+    border: 2px solid var(--forest-bg-medium);
+    border-radius: 10px;
+    font-size: 14px;
+    background: var(--forest-bg-light);
+    color: var(--forest-text-dark);
+    outline: none;
+    transition: all 0.2s;
+}
+
+.register-input:focus {
+    border-color: var(--forest-primary);
+    box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.15);
+}
+
+.register-input::placeholder {
+    color: #9ca3af;
+}
+
+/* ========== Password Toggle ========== */
+.register-password-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.register-password-input {
+    padding-right: 45px;
+}
+
+.register-password-toggle {
+    position: absolute;
+    right: 12px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 4px;
+    opacity: 0.6;
+    transition: opacity 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #666;
+}
+
+.register-password-toggle:hover {
+    opacity: 1;
+}
+
+/* ========== Role Selection Cards ========== */
+.register-role-cards {
+    display: flex;
+    gap: 10px;
+}
+
+.register-role-card {
+    flex: 1;
+    padding: 10px 8px;
+    border: 2px solid var(--forest-bg-medium);
+    border-radius: 10px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.2s;
+    background: var(--forest-bg-light);
+}
+
+.register-role-card:hover {
+    border-color: var(--forest-primary);
+    background: #fff;
+}
+
+.register-role-card.active {
+    border-color: var(--forest-primary);
+    background: #fff;
+    box-shadow: 0 3px 10px rgba(34, 197, 94, 0.15);
+}
+
+.register-role-icon {
+    font-size: 20px;
+    margin-bottom: 2px;
+}
+
+.register-role-name {
+    font-weight: 600;
+    color: var(--forest-text-dark);
+    font-size: 13px;
+}
+
+/* Hidden radio input */
+.register-role-input {
+    display: none;
+}
+
+/* ========== Submit Button ========== */
+.register-btn {
+    width: 100%;
+    padding: 12px;
+    background: linear-gradient(135deg, var(--forest-primary), var(--forest-primary-dark));
+    border: none;
+    border-radius: 10px;
+    color: #fff;
+    font-weight: 700;
+    font-size: 15px;
+    cursor: pointer;
+    box-shadow: 0 4px 14px rgba(34, 197, 94, 0.35);
+    transition: all 0.3s;
+    margin-top: 4px;
+}
+
+.register-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(34, 197, 94, 0.45);
+}
+
+/* ========== Message Styles ========== */
+.register-message {
+    text-align: center;
+    padding: 10px 14px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 600;
+    margin-top: 12px;
+}
+
+.register-message-success {
+    color: var(--forest-text-dark);
+    background: var(--forest-bg-medium);
+    border: 1px solid var(--forest-primary);
+}
+
+.register-message-error {
+    color: #991b1b;
+    background: #fef2f2;
+    border: 1px solid #fecaca;
+}
+
+/* ========== Footer ========== */
+.register-footer {
+    text-align: center;
+    margin-top: 16px;
+    color: var(--forest-text-medium);
+    font-size: 13px;
+}
+
+.register-footer a {
+    color: var(--forest-primary);
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.register-footer a:hover {
+    text-decoration: underline;
+}

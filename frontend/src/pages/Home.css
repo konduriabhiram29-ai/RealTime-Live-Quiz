@@ -1,0 +1,150 @@
+/* Home.css - Forest Green Theme (Design 2: Card-Based) */
+
+/* ========== CSS Variables ========== */
+:root {
+    --forest-primary: #22c55e;
+    --forest-primary-dark: #16a34a;
+    --forest-bg-light: #f0fdf4;
+    --forest-bg-medium: #dcfce7;
+    --forest-text-dark: #14532d;
+    --forest-text-medium: #166534;
+    --forest-card: #ffffff;
+    --forest-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+    --forest-shadow-hover: 0 8px 32px rgba(34, 197, 94, 0.15);
+    --forest-radius: 20px;
+    --forest-radius-sm: 14px;
+}
+
+/* ========== Container ========== */
+.home-container {
+    min-height: 100vh;
+    background: linear-gradient(180deg, var(--forest-bg-light) 0%, var(--forest-bg-medium) 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 60px 40px;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+/* ========== Hero Card ========== */
+.home-hero-card {
+    background: var(--forest-card);
+    border: 2px solid var(--forest-primary);
+    border-radius: 32px;
+    padding: 60px 80px;
+    text-align: center;
+    box-shadow: 0 20px 60px rgba(34, 197, 94, 0.15);
+    max-width: 520px;
+    width: 100%;
+}
+
+/* ========== Logo Badge ========== */
+.home-logo-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    background: linear-gradient(135deg, var(--forest-primary), var(--forest-primary-dark));
+    padding: 12px 28px;
+    border-radius: 50px;
+    margin-bottom: 28px;
+    box-shadow: 0 8px 24px rgba(34, 197, 94, 0.3);
+}
+
+.home-logo-badge span {
+    color: #fff;
+    font-weight: 700;
+    font-size: 20px;
+}
+
+/* ========== Title ========== */
+.home-title {
+    font-size: 42px;
+    font-weight: 800;
+    color: var(--forest-text-dark);
+    margin: 0 0 12px 0;
+}
+
+/* ========== Subtitle ========== */
+.home-subtitle {
+    color: var(--forest-text-medium);
+    font-size: 16px;
+    margin: 0 0 40px 0;
+    line-height: 1.5;
+}
+
+/* ========== Button Group ========== */
+.home-btn-group {
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+}
+
+/* ========== Primary Button (Login) ========== */
+.home-btn-primary {
+    padding: 18px 48px;
+    background: linear-gradient(135deg, var(--forest-primary), var(--forest-primary-dark));
+    border: none;
+    border-radius: 16px;
+    color: #fff;
+    font-weight: 700;
+    font-size: 18px;
+    cursor: pointer;
+    box-shadow: 0 8px 24px rgba(34, 197, 94, 0.35);
+    transition: all 0.3s;
+    text-decoration: none;
+    display: inline-block;
+}
+
+.home-btn-primary:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 32px rgba(34, 197, 94, 0.45);
+}
+
+/* ========== Secondary Button (Register) ========== */
+.home-btn-secondary {
+    padding: 18px 48px;
+    background: var(--forest-card);
+    border: 2px solid var(--forest-primary);
+    border-radius: 16px;
+    color: var(--forest-primary);
+    font-weight: 700;
+    font-size: 18px;
+    cursor: pointer;
+    transition: all 0.3s;
+    text-decoration: none;
+    display: inline-block;
+}
+
+.home-btn-secondary:hover {
+    background: var(--forest-bg-light);
+    transform: translateY(-3px);
+}
+
+/* ========== Responsive ========== */
+@media (max-width: 600px) {
+    .home-container {
+        padding: 40px 20px;
+    }
+
+    .home-hero-card {
+        padding: 40px 28px;
+        border-radius: 24px;
+    }
+
+    .home-title {
+        font-size: 32px;
+    }
+
+    .home-btn-group {
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .home-btn-primary,
+    .home-btn-secondary {
+        padding: 16px 32px;
+        font-size: 16px;
+        width: 100%;
+    }
+}

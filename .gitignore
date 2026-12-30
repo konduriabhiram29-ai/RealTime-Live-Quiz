@@ -1,0 +1,27 @@
+# Dependencies
+node_modules/
+backend/node_modules/
+frontend/node_modules/
+
+# Build & Coverage
+frontend/build/
+dist/
+coverage/
+
+# Environment & Secrets
+.env
+*.env
+!.env.example
+backend/.env
+frontend/.env
+
+# Logs & Cache
+*.log
+npm-debug.log*
+.cache/
+
+# IDE & OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

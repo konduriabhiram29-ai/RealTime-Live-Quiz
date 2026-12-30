@@ -1,0 +1,621 @@
+/* QuizPlayer.css - Forest Theme (Design 2: Compact with Border) */
+
+/* ========== CSS Variables ========== */
+:root {
+    --forest-primary: #22c55e;
+    --forest-primary-dark: #16a34a;
+    --forest-bg-light: #f0fdf4;
+    --forest-bg-medium: #dcfce7;
+    --forest-text-dark: #14532d;
+    --forest-text-medium: #166534;
+    --forest-card: #ffffff;
+    --blue-primary: #3b82f6;
+    --blue-dark: #2563eb;
+    --red-danger: #ef4444;
+}
+
+/* ========== Main Container ========== */
+.quiz-player {
+    height: 100vh;
+    overflow: hidden;
+    background: linear-gradient(180deg, var(--forest-bg-light) 0%, var(--forest-bg-medium) 100%);
+    background-attachment: fixed;
+    display: flex;
+    flex-direction: column;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+/* ========== Fixed Header ========== */
+.qp-header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: white;
+    padding: 10px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2px solid var(--forest-primary);
+    flex-shrink: 0;
+}
+
+.qp-header-left {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.qp-header-right {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* Timer - Green by default, Red when < 1 minute */
+.qp-timer {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--forest-primary);
+    color: white;
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-weight: 700;
+    font-size: 13px;
+}
+
+.qp-timer-icon {
+    font-size: 14px;
+}
+
+.qp-timer-value {
+    letter-spacing: 0.5px;
+}
+
+/* Timer warning states */
+.qp-timer-value.warning {
+    animation: pulse 1s infinite;
+}
+
+.qp-timer-value.danger {
+    animation: pulse 0.5s infinite;
+}
+
+/* Timer turns RED when < 1 minute */
+.qp-timer.danger-mode {
+    background: var(--red-danger);
+}
+
+@keyframes pulse {
+
+    0%,
+    100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0.6;
+    }
+}
+
+/* Student Info */
+.qp-student {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--forest-text-dark);
+    font-weight: 600;
+    font-size: 13px;
+}
+
+.qp-student-icon {
+    font-size: 14px;
+}
+
+.qp-student-name {
+    max-width: 120px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* Connection Status */
+.qp-connection {
+    font-size: 10px;
+    color: #9ca3af;
+}
+
+.qp-connection.connected {
+    color: var(--forest-primary);
+}
+
+/* Header Buttons */
+.qp-back-btn,
+.qp-logout {
+    background: transparent;
+    border: 1px solid var(--forest-text-medium);
+    padding: 6px 14px;
+    border-radius: 16px;
+    color: var(--forest-text-medium);
+    font-weight: 600;
+    font-size: 12px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.qp-back-btn:hover,
+.qp-logout:hover {
+    background: var(--forest-bg-light);
+    border-color: var(--forest-primary);
+    color: var(--forest-primary);
+}
+
+/* ========== Main Question Area ========== */
+.qp-main {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 16px 20px;
+    overflow: hidden;
+}
+
+/* ========== Question Card ========== */
+.qp-question-card {
+    background: white;
+    border: 2px solid var(--forest-primary);
+    border-radius: 18px;
+    padding: 20px 24px;
+    max-width: 600px;
+    width: 100%;
+    box-shadow: 0 8px 32px rgba(34, 197, 94, 0.12);
+    animation: fadeInUp 0.4s ease-out;
+    max-height: calc(100vh - 90px);
+    overflow-y: auto;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.qp-question-number {
+    color: var(--forest-primary);
+    font-weight: 700;
+    font-size: 12px;
+    margin-bottom: 6px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.qp-question-text {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--forest-text-dark);
+    line-height: 1.4;
+    margin-bottom: 14px;
+}
+
+/* ========== Options - No border on hover, only background change ========== */
+.qp-options {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 14px;
+}
+
+.qp-option {
+    background: var(--forest-bg-light);
+    border: 2px solid transparent;
+    border-radius: 10px;
+    padding: 10px 14px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    transition: all 0.2s;
+}
+
+/* Hover - only background change, no border */
+.qp-option:hover:not(.disabled) {
+    background: var(--forest-bg-medium);
+}
+
+/* Selected state - show green border */
+.qp-option.selected {
+    border-color: var(--forest-primary);
+    background: white;
+    box-shadow: 0 2px 8px rgba(34, 197, 94, 0.15);
+}
+
+.qp-option.disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+}
+
+.qp-option-letter {
+    font-weight: 700;
+    color: var(--forest-primary);
+    font-size: 14px;
+    min-width: 20px;
+}
+
+.qp-option-text {
+    font-weight: 500;
+    color: var(--forest-text-dark);
+    font-size: 13px;
+}
+
+/* ========== Button Row ========== */
+.qp-button-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+}
+
+/* Blue Previous/Next Buttons (Solid) */
+.qp-nav-btn {
+    background: var(--blue-primary);
+    border: none;
+    padding: 10px 18px;
+    border-radius: 10px;
+    color: white;
+    font-weight: 600;
+    font-size: 13px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.qp-nav-btn:hover:not(:disabled) {
+    background: var(--blue-dark);
+    transform: translateY(-1px);
+}
+
+.qp-nav-btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+/* Green Submit Button */
+.qp-submit-btn {
+    flex: 1;
+    max-width: 160px;
+    background: linear-gradient(135deg, var(--forest-primary), var(--forest-primary-dark));
+    border: none;
+    padding: 10px 20px;
+    border-radius: 10px;
+    color: white;
+    font-weight: 700;
+    font-size: 13px;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(34, 197, 94, 0.3);
+    transition: all 0.2s;
+}
+
+.qp-submit-btn:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 18px rgba(34, 197, 94, 0.4);
+}
+
+.qp-submit-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.qp-submit-btn.submitted {
+    background: linear-gradient(135deg, #34d399, #10b981);
+}
+
+/* ========== Message ========== */
+.qp-message {
+    margin-top: 10px;
+    padding: 8px 12px;
+    border-radius: 8px;
+    background: linear-gradient(135deg, #d1fae5, #ecfdf5);
+    color: #047857;
+    font-weight: 500;
+    font-size: 12px;
+    text-align: center;
+}
+
+/* ========== View Results Button ========== */
+.qp-results-row {
+    display: flex;
+    justify-content: center;
+    margin-top: 12px;
+}
+
+.qp-results-btn {
+    background: linear-gradient(135deg, var(--blue-primary), var(--blue-dark));
+    border: none;
+    padding: 10px 24px;
+    border-radius: 10px;
+    color: white;
+    font-weight: 700;
+    font-size: 13px;
+    cursor: pointer;
+    box-shadow: 0 4px 16px rgba(59, 130, 246, 0.3);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    transition: all 0.2s;
+}
+
+.qp-results-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(59, 130, 246, 0.4);
+}
+
+/* ========== Waiting Card ========== */
+.qp-waiting-card {
+    background: white;
+    border: 2px solid var(--forest-primary);
+    border-radius: 20px;
+    padding: 40px;
+    max-width: 400px;
+    width: 100%;
+    text-align: center;
+    box-shadow: 0 8px 32px rgba(34, 197, 94, 0.12);
+}
+
+.qp-waiting-card-title {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--forest-text-dark);
+    margin-bottom: 10px;
+}
+
+.qp-waiting-card-text {
+    color: var(--forest-text-medium);
+    font-size: 13px;
+}
+
+/* ========== Waiting Overlay ========== */
+.qp-waiting-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(8px);
+    z-index: 200;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.qp-waiting-content {
+    text-align: center;
+    animation: fadeInUp 0.5s ease-out;
+}
+
+.qp-waiting-title {
+    font-size: 24px;
+    font-weight: 800;
+    color: var(--forest-text-dark);
+    margin-bottom: 10px;
+}
+
+.qp-waiting-subtitle {
+    color: var(--forest-text-medium);
+    font-size: 14px;
+    margin-bottom: 16px;
+}
+
+.qp-waiting-quiz-name {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--forest-primary);
+}
+
+/* ========== Quiz Ended Popup ========== */
+.qp-end-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.7);
+    backdrop-filter: blur(8px);
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: fadeIn 0.3s ease-out;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+.qp-end-popup {
+    background: white;
+    border-radius: 20px;
+    padding: 36px 44px;
+    text-align: center;
+    box-shadow: 0 24px 80px rgba(0, 0, 0, 0.25);
+    animation: popIn 0.4s ease-out;
+    max-width: 340px;
+    width: 90%;
+    position: relative;
+}
+
+.qp-popup-close {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    width: 32px;
+    height: 32px;
+    border: none;
+    background: #f3f4f6;
+    border-radius: 50%;
+    font-size: 16px;
+    color: #6b7280;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+}
+
+.qp-popup-close:hover {
+    background: #e5e7eb;
+    color: #374151;
+}
+
+@keyframes popIn {
+    from {
+        opacity: 0;
+        transform: scale(0.8) translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+.qp-end-icon {
+    font-size: 48px;
+    margin-bottom: 12px;
+    animation: bounce 0.6s ease-out;
+}
+
+@keyframes bounce {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-8px);
+    }
+}
+
+.qp-end-title {
+    font-size: 22px;
+    font-weight: 800;
+    color: var(--forest-text-dark);
+    margin: 0 0 18px 0;
+}
+
+.qp-end-result {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    background: linear-gradient(135deg, var(--forest-bg-light), var(--forest-bg-medium));
+    border: 2px solid var(--forest-primary);
+    border-radius: 12px;
+    padding: 16px;
+    margin-bottom: 20px;
+}
+
+.qp-result-label {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--forest-text-medium);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.qp-result-score {
+    font-size: 36px;
+    font-weight: 800;
+    color: var(--forest-primary);
+    line-height: 1;
+}
+
+.qp-leaderboard-btn {
+    width: 100%;
+    background: linear-gradient(135deg, var(--blue-primary), var(--blue-dark));
+    border: none;
+    padding: 12px 24px;
+    border-radius: 10px;
+    color: white;
+    font-weight: 700;
+    font-size: 14px;
+    cursor: pointer;
+    box-shadow: 0 4px 16px rgba(59, 130, 246, 0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: all 0.2s;
+}
+
+.qp-leaderboard-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(59, 130, 246, 0.4);
+}
+
+/* ========== Responsive - Mobile ========== */
+@media (max-width: 768px) {
+    .qp-header {
+        padding: 8px 14px;
+    }
+
+    .qp-header-left {
+        gap: 10px;
+    }
+
+    .qp-timer {
+        padding: 5px 12px;
+        font-size: 12px;
+    }
+
+    .qp-student-name {
+        display: none;
+    }
+
+    .qp-main {
+        padding: 12px;
+    }
+
+    .qp-question-card {
+        padding: 16px 18px;
+        border-radius: 14px;
+    }
+
+    .qp-question-text {
+        font-size: 15px;
+    }
+
+    .qp-option {
+        padding: 10px 12px;
+    }
+
+    .qp-button-row {
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    .qp-nav-btn {
+        padding: 8px 14px;
+        font-size: 12px;
+    }
+
+    .qp-submit-btn {
+        flex: 1;
+        max-width: none;
+        order: -1;
+        width: 100%;
+        margin-bottom: 4px;
+    }
+}

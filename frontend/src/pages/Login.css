@@ -1,0 +1,210 @@
+/* Login.css - Forest Green Theme (Design 1: Centered Card) */
+
+/* ========== CSS Variables ========== */
+:root {
+    --forest-primary: #22c55e;
+    --forest-primary-dark: #16a34a;
+    --forest-bg-light: #f0fdf4;
+    --forest-bg-medium: #dcfce7;
+    --forest-text-dark: #14532d;
+    --forest-text-medium: #166534;
+    --forest-card: #ffffff;
+}
+
+/* ========== Container ========== */
+.login-container {
+    min-height: 100vh;
+    background: linear-gradient(180deg, var(--forest-bg-light) 0%, var(--forest-bg-medium) 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+/* ========== Login Card ========== */
+.login-card {
+    background: var(--forest-card);
+    border: 2px solid var(--forest-primary);
+    border-radius: 24px;
+    padding: 32px 36px;
+    width: 100%;
+    max-width: 380px;
+    box-shadow: 0 16px 48px rgba(34, 197, 94, 0.15);
+}
+
+/* ========== Logo Badge ========== */
+.login-logo-badge {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    background: linear-gradient(135deg, var(--forest-primary), var(--forest-primary-dark));
+    padding: 8px 20px;
+    border-radius: 50px;
+    margin: 0 auto 20px;
+    width: fit-content;
+    box-shadow: 0 4px 16px rgba(34, 197, 94, 0.3);
+}
+
+.login-logo-badge span {
+    color: #fff;
+    font-weight: 700;
+    font-size: 16px;
+}
+
+/* ========== Title ========== */
+.login-title {
+    text-align: center;
+    font-size: 24px;
+    font-weight: 800;
+    color: var(--forest-text-dark);
+    margin: 0 0 6px 0;
+}
+
+/* ========== Subtitle ========== */
+.login-subtitle {
+    text-align: center;
+    color: var(--forest-text-medium);
+    margin: 0 0 24px 0;
+    font-size: 14px;
+}
+
+/* ========== Form Group ========== */
+.login-form-group {
+    margin-bottom: 16px;
+}
+
+.login-label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--forest-text-dark);
+    margin-bottom: 6px;
+}
+
+.login-input {
+    width: 100%;
+    padding: 12px 16px;
+    border: 2px solid var(--forest-bg-medium);
+    border-radius: 12px;
+    font-size: 15px;
+    background: var(--forest-bg-light);
+    color: var(--forest-text-dark);
+    outline: none;
+    transition: all 0.2s;
+}
+
+.login-input:focus {
+    border-color: var(--forest-primary);
+    box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.15);
+}
+
+.login-input::placeholder {
+    color: #9ca3af;
+}
+
+/* ========== Password Toggle ========== */
+.login-password-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.login-password-input {
+    padding-right: 45px;
+}
+
+.login-password-toggle {
+    position: absolute;
+    right: 12px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 4px;
+    opacity: 0.6;
+    transition: opacity 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #666;
+}
+
+.login-password-toggle:hover {
+    opacity: 1;
+}
+
+/* ========== Error Message ========== */
+.login-error {
+    background: #fef2f2;
+    border: 1px solid #fecaca;
+    color: #dc2626;
+    padding: 10px 14px;
+    border-radius: 8px;
+    font-size: 13px;
+    margin-bottom: 12px;
+    text-align: center;
+}
+
+/* ========== Submit Button ========== */
+.login-btn {
+    width: 100%;
+    padding: 14px;
+    background: linear-gradient(135deg, var(--forest-primary), var(--forest-primary-dark));
+    border: none;
+    border-radius: 12px;
+    color: #fff;
+    font-weight: 700;
+    font-size: 16px;
+    cursor: pointer;
+    box-shadow: 0 4px 16px rgba(34, 197, 94, 0.35);
+    transition: all 0.3s;
+    margin-top: 4px;
+}
+
+.login-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(34, 197, 94, 0.45);
+}
+
+/* ========== Footer ========== */
+.login-footer {
+    text-align: center;
+    margin-top: 20px;
+    color: var(--forest-text-medium);
+    font-size: 14px;
+}
+
+.login-footer a {
+    color: var(--forest-primary);
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.login-footer a:hover {
+    text-decoration: underline;
+}
+
+/* ========== Responsive ========== */
+@media (max-width: 480px) {
+    .login-container {
+        padding: 20px 16px;
+    }
+
+    .login-card {
+        padding: 32px 24px;
+        border-radius: 20px;
+    }
+
+    .login-title {
+        font-size: 24px;
+    }
+
+    .login-input {
+        padding: 14px 16px;
+    }
+
+    .login-btn {
+        padding: 14px;
+    }
+}

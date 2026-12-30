@@ -1,0 +1,78 @@
+{
+    "ok": true,
+    "metrics": {
+        "serverStatus": "online",
+        "uptime": "3h 21min",
+        "uptimeSeconds": 12060,
+        "latency": 180,
+        "errorRate": 2,
+        "activeUsers": 120,
+        "liveConnections": 95
+    },
+    "services": [
+        {
+            "name": "API Gateway",
+            "status": "healthy",
+            "icon": "🌐"
+        },
+        {
+            "name": "WebSocket",
+            "status": "healthy",
+            "icon": "🔌"
+        },
+        {
+            "name": "MongoDB",
+            "status": "healthy",
+            "icon": "🗄️"
+        },
+        {
+            "name": "Redis",
+            "status": "healthy",
+            "icon": "⚡"
+        },
+        {
+            "name": "Background Worker",
+            "status": "idle",
+            "icon": "⚙️"
+        }
+    ],
+    "events": [
+        {
+            "time": "10:12:16",
+            "message": "Quiz 'Spanish 101' made live"
+        },
+        {
+            "time": "10:11:04",
+            "message": "Student joined: S00456"
+        },
+        {
+            "time": "10:10:50",
+            "message": "Error 500 on /submit-answer"
+        }
+    ],
+    "logs": [
+        {
+            "time": "10:10:50",
+            "timestamp": "2024-12-06T10:10:50.000Z",
+            "level": "ERROR",
+            "service": "API",
+            "message": "Failed to save answer"
+        },
+        {
+            "time": "10:10:04",
+            "timestamp": "2024-12-06T10:10:04.000Z",
+            "level": "INFO",
+            "service": "WebSocket",
+            "message": "Connected: Student S00429"
+        },
+        {
+            "time": "10:09:35",
+            "timestamp": "2024-12-06T10:09:35.000Z",
+            "level": "WARN",
+            "service": "Database",
+            "message": "Slow query (250 ms)"
+        }
+    ],
+    "logsAvailable": true,
+    "lastUpdated": "2024-12-06T10:15:24.000Z"
+}
